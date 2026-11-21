@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="220" viewBox="0 0 1000 220" role="img" aria-label="贡献图暂不可用 / Contribution graph temporarily unavailable">
+<rect width="1000" height="220" fill="#F4F0E4"/>
+<rect x="0.5" y="0.5" width="999" height="219" rx="4" fill="#FBF8EF" stroke="#D6CCB7" stroke-dasharray="6 5"/>
+<rect x="40" y="44" width="14" height="14" fill="#A8402F"/>
+<text x="40" y="108" font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',Georgia,serif" font-size="30" font-weight="600" fill="#1F1D18">贡献图暂不可用</text>
+<text x="40" y="142" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei','Segoe UI',Arial,sans-serif" font-size="16" fill="#6C6657">Contribution graph temporarily unavailable</text>
+<text x="40" y="176" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei','Segoe UI',Arial,sans-serif" font-size="13" fill="#A59D8B">上游生成器本次没有产出热力图;此占位图会在下次生成成功后被自动覆盖。</text>
+<text x="960" y="176" text-anchor="end" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei','Segoe UI',Arial,sans-serif" font-size="13" fill="#A59D8B">Placeholder — not contribution data</text>
+</svg>

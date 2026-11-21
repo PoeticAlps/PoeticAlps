@@ -1,5 +1,7 @@
 # 每日刷新 Pac-Man 贡献热力图。
-# 失败处理:生成失败时保留上一次提交的热力图,并将作业标红以便察觉;仅在文件确有变化时提交,不会产生循环触发。
+# 失败处理:生成失败时保留上一次提交的热力图(首次运行则退回"暂不可用"占位图),并将作业标红以便察觉;
+#           仅在文件确有变化时提交,不会产生循环触发。
+# 守门:提交前跑 scripts/check-assets.mjs,README 引用了不存在的资源就中止,不会把破图推上去。
 # 权限:仅 refresh 作业拥有 contents: write;不使用任何自定义 Secret。
 # 注意:上游 Action 会向其统计端点上报用户名与游戏分数(见上游 src/index.js 的 reportStats)。
 
@@ -40,6 +42,11 @@ jobs:
           github_user_name: PoeticAlps
           games: pacman
 
+      # 兜底:热力图文件缺失时补一张明确的"暂不可用"占位图,主页不会出现破图。
+      # 只补不覆盖——已经存在的真实热力图永远保留;占位图也不冒充真实贡献数据。
+      - name: Ensure Pac-Man assets exist
+        run: node scripts/pacman-placeholder.mjs
+
       # 守门:README 引用的本地资源必须真实存在且非空。
       # 放在拷贝之前,校验的是"仓库里实际提交的状态",而不是刚生成出来的中间产物——
       # 生成成功与否都躲不过"README 引用了一个从没被产出过的文件"。
@@ -50,7 +57,13 @@ jobs:
         if: steps.pacman.outcome == 'success'
         run: |
           mkdir -p assets/pacman
-          cp dist/pacman-contribution-graph.svg dist/pacman-contribution-graph-dark.svg assets/pacman/
+          for f in pacman-contribution-graph.svg pacman-contribution-graph-dark.svg; do
+            if [ ! -s "dist/$f" ]; then
+              echo "::error::dist/$f 缺失或为空,拒绝提交空文件"
+              exit 1
+            fi
+            cp "dist/$f" assets/pacman/
+          done
 
       - name: Commit changed assets
         if: ${{ !cancelled() }}
@@ -68,5 +81,6 @@ jobs:
       - name: Report failures
         if: steps.pacman.outcome == 'failure'
         run: |
-          echo "::error::Pac-Man graph generation failed; previous graph kept."
+          echo "::error::Pac-Man graph generation failed; previous graph kept (or placeholder in use)."
+          echo "::error::主页当前展示的是占位图,不会破图;排查上游 action 后重跑即可覆盖。"
           exit 1
