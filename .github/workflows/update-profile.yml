@@ -40,6 +40,12 @@ jobs:
           github_user_name: PoeticAlps
           games: pacman
 
+      # 守门:README 引用的本地资源必须真实存在且非空。
+      # 放在拷贝之前,校验的是"仓库里实际提交的状态",而不是刚生成出来的中间产物——
+      # 生成成功与否都躲不过"README 引用了一个从没被产出过的文件"。
+      - name: Check README asset references
+        run: node scripts/check-assets.mjs
+
       - name: Copy Pac-Man SVGs into assets
         if: steps.pacman.outcome == 'success'
         run: |
