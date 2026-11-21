@@ -1,4 +1,5 @@
-// 生成 Poetic Alps 主页的自定义 SVG 资产:水墨远山横幅、精选作品卡片、邮箱页脚。
+// 生成 Poetic Alps 主页的自定义 SVG 资产:水墨远山横幅、精选作品卡片、邮箱页脚,
+// 并据同一份数据源改写 README 的「精选作品」表格(标记块内),避免手抄引用与卡片脱节。
 // 视觉方向:克制的东方美学——宣纸与墨色的底、朱印作为唯一强调色、衬线字体、细线分隔、留白。
 // 横幅母题为程序化生成的水墨远山(呼应 Poetic Alps),不使用山水古建等具象符号,不使用发光、网格、霓虹等科技装饰。
 // 用法:node scripts/build-assets.mjs(零依赖,Node 18+)
@@ -9,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ASSETS = join(ROOT, 'assets');
+const README = join(ROOT, 'README.md');
 
 const SERIF = "'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',Georgia,serif";
 const SANS = "'Noto Sans SC','PingFang SC','Microsoft YaHei','Segoe UI',Arial,sans-serif";
@@ -123,6 +125,36 @@ function footer(t, email) {
 </svg>`;
 }
 
+// ---------- README「精选作品」表格:由 projects.json 自动改写 ----------
+// 表格只允许出现在 <!-- projects:start --> 与 <!-- projects:end --> 两个标记之间;
+// 标记之外的手写内容一律保持不动。缺少标记时直接报错,避免静默写出半张表。
+function projectsTable(projects) {
+  const rows = [];
+  for (let i = 0; i < projects.length; i += 2) {
+    const cells = projects.slice(i, i + 2).map((p) => `    <td width="50%">
+      <a href="${esc(p.url)}">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/card-${p.id}-dark.svg">
+          <img src="assets/card-${p.id}-light.svg" alt="${esc(p.title)}" width="100%">
+        </picture>
+      </a>
+    </td>`).join('\n');
+    rows.push(`  <tr>\n${cells}\n  </tr>`);
+  }
+  return `<table>\n${rows.join('\n')}\n</table>`;
+}
+
+function replaceBlock(markdown, name, content) {
+  const start = `<!-- ${name}:start -->`;
+  const end = `<!-- ${name}:end -->`;
+  const si = markdown.indexOf(start);
+  const ei = markdown.indexOf(end);
+  if (si === -1 || ei === -1 || ei < si) {
+    throw new Error(`README.md 缺少标记块 ${start} / ${end},无法自动改写「${name}」。`);
+  }
+  return `${markdown.slice(0, si + start.length)}\n${content}\n${markdown.slice(ei)}`;
+}
+
 function main() {
   const { projects } = JSON.parse(readFileSync(join(ROOT, 'scripts/projects.json'), 'utf8'));
   for (const [mode, t] of Object.entries(THEMES)) {
@@ -130,6 +162,17 @@ function main() {
     for (const p of projects) write(`card-${p.id}-${mode}.svg`, card(p, t));
     write(`footer-${mode}.svg`, footer(t, '926382896@qq.com'));
   }
+  const readme = readFileSync(README, 'utf8');
+  const next = replaceBlock(readme, 'projects', projectsTable(projects));
+  if (next !== readme) {
+    writeFileSync(README, next, 'utf8');
+    console.log('updated README.md 精选作品表格');
+  }
 }
 
-main();
+try {
+  main();
+} catch (err) {
+  console.error(`✗ build-assets 失败:${err.message}`);
+  process.exit(1);
+}

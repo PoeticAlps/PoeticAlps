@@ -1,5 +1,5 @@
 {
-  "_comment": "精选作品数据源。新增作品时在此追加一项，运行 node scripts/build-assets.mjs 重新生成卡片，并在 README.md 的精选作品表格中加入对应的 <picture> 引用。",
+  "_comment": "精选作品数据源。新增作品时在此追加一项，运行 node scripts/build-assets.mjs 重新生成卡片；README 的「精选作品」表格由同一脚本在 <!-- projects:start --> / <!-- projects:end --> 标记块内自动改写，无需再手工往 README 里抄 <picture> 引用。",
   "projects": [
     {
       "id": "yuanmingyuan-3d",

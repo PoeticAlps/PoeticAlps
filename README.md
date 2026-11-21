@@ -10,6 +10,7 @@
   <sub>Turning ideas for classrooms, heritage and little games into things that run.</sub>
 </p>
 
+<!-- projects:start -->
 <table>
   <tr>
     <td width="50%">
@@ -48,6 +49,7 @@
     </td>
   </tr>
 </table>
+<!-- projects:end -->
 
 <p align="center">
   <picture>
