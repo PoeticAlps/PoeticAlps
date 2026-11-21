@@ -5,6 +5,8 @@
       "id": "yuanmingyuan-3d",
       "title": "重生·圆明园",
       "subtitle": "AI 数字文化遗产 3D 重建",
+      "status": "进行中",
+      "focus": "以文献与古画重建圆明园四大景区，单文件离线漫游",
       "kind": "数字遗产 · 3D 大赛",
       "url": "https://github.com/PoeticAlps/--3d",
       "desc": [
@@ -21,6 +23,8 @@
       "id": "hepu-zhuhuan",
       "title": "合浦珠还",
       "subtitle": "校园失物招领平台",
+      "status": "进行中",
+      "focus": "校园失物招领的自动匹配，FastAPI + SQLite 一键启动",
       "kind": "全栈 · 校园平台",
       "url": "https://github.com/PoeticAlps/Ricardo",
       "desc": [
@@ -37,6 +41,8 @@
       "id": "ask-first",
       "title": "ask-first",
       "subtitle": "先问再做的 AI 助手 Skill",
+      "status": "进行中",
+      "focus": "把「先问再做」固化成可复用的 Agent Skill",
       "kind": "Reusable Agent Skill",
       "highlight": true,
       "url": "https://github.com/PoeticAlps/ask-first",
@@ -54,6 +60,8 @@
       "id": "agnes-learning",
       "title": "教学系统原型集",
       "subtitle": "AI + 教育的三个课堂原型",
+      "status": "进行中",
+      "focus": "多智能体辅导、数字人导游、语音知识图谱三个课堂原型",
       "kind": "AI · 教育",
       "url": "https://github.com/PoeticAlps/agnes-learning-systems",
       "desc": [

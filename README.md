@@ -1,3 +1,5 @@
+<h1 align="center">Poetic Alps</h1>
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
@@ -9,6 +11,19 @@
   喜欢把课堂、文化遗产和小游戏的点子，做成能跑起来的东西。<br>
   <sub>Turning ideas for classrooms, heritage and little games into things that run.</sub>
 </p>
+
+<!-- focus:start -->
+## 正在推进
+
+最近在推进的几个项目：
+
+- **[重生·圆明园](https://github.com/PoeticAlps/--3d)** · `进行中` — 以文献与古画重建圆明园四大景区，单文件离线漫游
+- **[合浦珠还](https://github.com/PoeticAlps/Ricardo)** · `进行中` — 校园失物招领的自动匹配，FastAPI + SQLite 一键启动
+- **[ask-first](https://github.com/PoeticAlps/ask-first)** · `进行中` — 把「先问再做」固化成可复用的 Agent Skill
+- **[教学系统原型集](https://github.com/PoeticAlps/agnes-learning-systems)** · `进行中` — 多智能体辅导、数字人导游、语音知识图谱三个课堂原型
+<!-- focus:end -->
+
+## 精选作品
 
 <!-- projects:start -->
 <table>

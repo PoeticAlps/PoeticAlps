@@ -155,6 +155,18 @@ function replaceBlock(markdown, name, content) {
   return `${markdown.slice(0, si + start.length)}\n${content}\n${markdown.slice(ei)}`;
 }
 
+// ---------- README「正在推进」清单:由 projects.json 的 status / focus 字段驱动 ----------
+// status 与 focus 都是可选字段:拿不准某个作品状态时,直接不写 status,这一条就只留标题和 focus,
+// 不去编造一个看起来像结论的标签。
+function focusList(projects) {
+  const items = projects.map((p) => {
+    const status = p.status ? ` · \`${p.status}\`` : '';
+    const focus = p.focus ? ` — ${p.focus}` : '';
+    return `- **[${p.title}](${p.url})**${status}${focus}`;
+  });
+  return `## 正在推进\n\n最近在推进的几个项目：\n\n${items.join('\n')}`;
+}
+
 function main() {
   const { projects } = JSON.parse(readFileSync(join(ROOT, 'scripts/projects.json'), 'utf8'));
   for (const [mode, t] of Object.entries(THEMES)) {
@@ -163,10 +175,11 @@ function main() {
     write(`footer-${mode}.svg`, footer(t, '926382896@qq.com'));
   }
   const readme = readFileSync(README, 'utf8');
-  const next = replaceBlock(readme, 'projects', projectsTable(projects));
+  let next = replaceBlock(readme, 'projects', projectsTable(projects));
+  next = replaceBlock(next, 'focus', focusList(projects));
   if (next !== readme) {
     writeFileSync(README, next, 'utf8');
-    console.log('updated README.md 精选作品表格');
+    console.log('updated README.md 精选作品表格与正在推进清单');
   }
 }
 
