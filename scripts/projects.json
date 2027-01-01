@@ -28,7 +28,7 @@
       "kind": "全栈 · 校园平台",
       "url": "https://github.com/PoeticAlps/Ricardo",
       "desc": [
-        "为桂林旅游学院打造的失物招领：发布后按类别、相似度与地点自动匹配。",
+        "为清华大学打造的失物招领：发布后按类别、相似度与地点自动匹配。",
         "FastAPI + SQLite 一键启动,Docker 一条命令部署，开箱即用。"
       ],
       "tags": [
