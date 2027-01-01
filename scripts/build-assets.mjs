@@ -113,7 +113,7 @@ ${p.highlight
 }
 
 // ---------- 联系页脚 1200×120 ----------
-// 与横幅同宽的横向页脚:左侧一句招呼,右侧邮箱;上缘一条细线与正文分隔。整张图可点击跳转 mailto。
+// 与横幅同宽的横向页脚:左侧一句招呼,右侧主页地址;上缘一条细线与正文分隔。整张图可点击跳转 GitHub。
 function footer(t, email) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120" role="img" aria-label="Say hello: ${esc(email)}">
 <rect width="1200" height="120" fill="${t.bg}"/>
@@ -172,7 +172,7 @@ function main() {
   for (const [mode, t] of Object.entries(THEMES)) {
     write(`banner-${mode}.svg`, banner(t));
     for (const p of projects) write(`card-${p.id}-${mode}.svg`, card(p, t));
-    write(`footer-${mode}.svg`, footer(t, '926382896@qq.com'));
+    write(`footer-${mode}.svg`, footer(t, 'github.com/PoeticAlps'));
   }
   const readme = readFileSync(README, 'utf8');
   let next = replaceBlock(readme, 'projects', projectsTable(projects));

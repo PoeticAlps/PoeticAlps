@@ -76,10 +76,10 @@
 </p>
 
 <p align="center">
-  <a href="mailto:926382896@qq.com">
+  <a href="https://github.com/PoeticAlps">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
-      <img src="assets/footer-light.svg" alt="有点子想聊，或想一起做点什么，欢迎来信。 926382896@qq.com" width="100%">
+      <img src="assets/footer-light.svg" alt="有点子想聊，或想一起做点什么，欢迎在 GitHub 找我。" width="100%">
     </picture>
   </a>
 </p>
